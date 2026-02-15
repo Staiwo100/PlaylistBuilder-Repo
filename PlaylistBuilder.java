@@ -39,11 +39,11 @@ public class PlaylistBuilder {
                 // If song exists: increment count
                 // If song is new: set count to 1
                 // ============================================
-                    if (songCount.containsKey(song)) {
-                        songCount.put(song, songCount.get(song) + 1);
-                    } else {
-                        songCount.put(song, 1);
-                    }
+                if (songCount.containsKey(song)) {
+                    songCount.put(song, songCount.get(song) + 1);
+                } else {
+                    songCount.put(song, 1);
+                }
 
                 // ============================================
 
@@ -79,7 +79,8 @@ public class PlaylistBuilder {
         // Show first 5
         for (int i = 0; i < Math.min(5, topSongs.size()); i++) {
             Map.Entry<String, Integer> entry = topSongs.get(i);
-            System.out.println("- " + entry.getKey() + " (" + entry.getValue() + " plays)");
+            System.out.println
+                    ("- " + entry.getKey() + " (" + entry.getValue() + " plays)");
         }
         System.out.println();
         // ============================================
@@ -115,15 +116,29 @@ public class PlaylistBuilder {
         // If choice == 2 (most played): sort descending (largest count first)
         // Hint: Use .stream().sorted() with a Comparator
         // ============================================
-        List<Map.Entry<String, Integer>> sortedSongs =
-                songCount.entrySet().stream().sorted(Map.Entry.comparingByValue());  // YOUR CODE HERE
+        List<Map.Entry<String, Integer>> sortedSongs;
+
+        if (choice == 1) {
+            sortedSongs = songCount.entrySet().stream()
+                    .sorted(Map.Entry.comparingByValue()).toList();
+        } else {
+            sortedSongs = songCount.entrySet().stream()
+                    .sorted(Map.Entry.<String, Integer>comparingByValue()
+                            .reversed()).toList();
+        }// YOUR CODE HERE
         // ============================================
 
         // TODO 7: Generate output filename and message based on choice
         // If choice == 1: filename = "playlist_least_played.txt"
         // If choice == 2: filename = "playlist_most_played.txt"
         // ============================================
-        String filename = null;  // YOUR CODE HERE
+        String filename;
+
+        if (choice == 1) {
+            filename = "playlist_least_played.txt";
+        } else {
+            filename = "playlist_most_played.txt";
+        } // YOUR CODE HERE
         // ============================================
 
         // TODO 8: Write the sorted playlist to a file
@@ -136,6 +151,7 @@ public class PlaylistBuilder {
             for (Map.Entry<String, Integer> entry : sortedSongs) {
                 writer.println(entry.getKey());
             }
+            
         } catch (IOException e) {
             System.out.println("Error writing to file: " + e.getMessage());
             return;
